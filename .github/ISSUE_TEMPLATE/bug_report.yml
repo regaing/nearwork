@@ -1,0 +1,150 @@
+name: 🐛 Bug Report
+description: Report a bug or unexpected behaviour in NearWork
+title: "[BUG] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please fill in the sections below — the more
+        precise the environment details, the faster we can reproduce it.
+
+        Before submitting, please check:
+        - You are running the latest release (compare with the version in the app's **About** dialog)
+        - This hasn't already been reported — [search existing issues](https://github.com/regaing/nearwork/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug)
+        - This is a bug, not a feature request or a how-to question
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I have searched existing issues and this hasn't been reported yet
+          required: true
+        - label: This is a single bug report (please file separate reports for different bugs)
+          required: true
+        - label: I am running the latest release
+          required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What's wrong?
+      description: Describe what is happening that shouldn't be
+      placeholder: |
+        When I ask NearWork to reorganise a folder, it lists the files but never moves them.
+        The tool card shows "done" and no error appears anywhere.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen?
+      description: Describe the behaviour you expected
+      placeholder: The files should be moved into the target folder and the tool result should list what moved.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: |
+        Numbered steps anyone can follow. If a specific file, prompt or setting triggers it,
+        include it — a minimal example dramatically shortens the time to a fix.
+      placeholder: |
+        1. Open a session in a folder containing 3 .txt files
+        2. Send: "move all .txt files into ./archive"
+        3. Approve the file-move tool
+        4. Tool card reports success, but the files are still in place
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error output
+      description: Paste any error text, stack trace or relevant log lines. Rendered as a code block.
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: NearWork version
+      description: Shown in the app's About dialog
+      placeholder: "e.g. 1.4.102"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_channel
+    attributes:
+      label: Installation channel
+      options:
+        - Windows installer (.exe)
+        - macOS build (.dmg)
+        - macOS build (.zip)
+        - Linux package (.deb)
+        - CLI (npm install -g @lingxi-agent/core)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu / Debian
+        - Fedora / RHEL
+        - Other Linux
+        - macOS
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model
+      description: Copy the exact values from Settings → Models
+      placeholder: "e.g. deepseek / deepseek-chat, or anthropic / claude-sonnet-4-5"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Is this a regression?
+      description: Did this work in an earlier version?
+      options:
+        - "Yes — it worked in a previous version"
+        - "No — it never worked"
+        - "I don't know"
+    validations:
+      required: true
+
+  - type: input
+    id: last_working_version
+    attributes:
+      label: Last working version
+      description: If this is a regression, which version last worked? This helps us bisect quickly.
+      placeholder: "e.g. 1.4.98"
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: |
+        Anything else that helps — screenshots (drag & drop here), settings that differ from
+        default, related files, other tools or MCP servers involved.
+      placeholder: Screenshots, configuration, related context…
+    validations:
+      required: false

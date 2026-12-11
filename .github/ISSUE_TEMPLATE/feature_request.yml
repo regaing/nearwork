@@ -1,0 +1,75 @@
+name: 💡 Feature Request
+description: Suggest a capability you'd like NearWork to have
+title: "[FEAT] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. A good request explains the **situation**, not just the feature —
+        that's what lets us judge whether it belongs in the product or can be solved with a skill
+        or an MCP server today.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checklist
+      options:
+        - label: I have searched existing issues and this hasn't been requested yet
+          required: true
+        - label: This is a single request (please file separate issues for unrelated ideas)
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task or workflow, and where it currently breaks down
+      placeholder: |
+        I collect meeting notes from several tools. I'd like NearWork to watch a folder and
+        summarise new files into a daily digest, without me starting a session.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would the ideal behaviour look like?
+      description: How would you expect to trigger it and what should the outcome be?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?
+      description: Existing skills, MCP servers, scheduled tasks, CLI workflows — anything that got partway there
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat & models
+        - Files & terminal
+        - Web & browser
+        - Computer use (desktop automation)
+        - Agents & teams
+        - Scheduled tasks
+        - Skills & MCP
+        - Memory & knowledge base
+        - UI / appearance
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, examples from other tools, links to specs
+    validations:
+      required: false

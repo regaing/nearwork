@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download NearWork
+    url: https://nearwork.regaing.com
+    about: Windows, macOS and Linux builds, plus the CLI install command.
+  - name: Security vulnerability
+    url: https://github.com/regaing/nearwork/security/advisories/new
+    about: Please report security issues privately, not in public issues.
