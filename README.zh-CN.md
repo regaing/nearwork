@@ -1,7 +1,9 @@
 <p align="center">
   <a href="https://nearwork.regaing.com">
-    <img alt="NearWork" src="./assets/logo-dark.png#gh-dark-mode-only" width="380">
-    <img alt="NearWork" src="./assets/logo-light.png#gh-light-mode-only" width="380">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.png">
+      <img alt="NearWork" src="./assets/logo-light.png" width="380">
+    </picture>
   </a>
 </p>
 
