@@ -49,7 +49,7 @@ lingxi
 
 ## 相关链接
 
-| | |
+| 资源 | 链接 |
 |---|---|
 | 官网与下载 | [nearwork.regaing.com](https://nearwork.regaing.com) |
 | 更新日志 | [CHANGELOG.md](./CHANGELOG.md) |

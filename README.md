@@ -49,7 +49,7 @@ lingxi
 
 ## Resources
 
-| | |
+| Resource | Link |
 |---|---|
 | Website & download | [nearwork.regaing.com](https://nearwork.regaing.com) |
 | Release notes | [CHANGELOG.md](./CHANGELOG.md) |
