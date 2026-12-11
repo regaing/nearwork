@@ -38,7 +38,7 @@
 
 **Desktop**
 
-Download at **[nearwork.regaing.com](https://nearwork.regaing.com)** — Windows installer, macOS build (Apple Silicon, .dmg or .zip), and Linux package (.deb).
+Download at **[nearwork.regaing.com](https://nearwork.regaing.com)**, or grab the installers from **[Releases](https://github.com/regaing/nearwork/releases)** — Windows installer, macOS build (Apple Silicon, .dmg or .zip), and Linux package (.deb).
 
 **CLI**
 
@@ -52,6 +52,7 @@ lingxi
 | Resource | Link |
 |---|---|
 | Website & download | [nearwork.regaing.com](https://nearwork.regaing.com) |
+| Installers | [GitHub Releases](https://github.com/regaing/nearwork/releases) |
 | Release notes | [CHANGELOG.md](./CHANGELOG.md) |
 | Bug reports & feature requests | [Issues](https://github.com/regaing/nearwork/issues) |
 | Security policy | [SECURITY.md](./SECURITY.md) |

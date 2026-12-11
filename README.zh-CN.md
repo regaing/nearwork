@@ -38,7 +38,7 @@
 
 **桌面端**
 
-在 **[nearwork.regaing.com](https://nearwork.regaing.com)** 下载——Windows 安装程序、macOS 版（Apple Silicon，.dmg / .zip）、以及 Linux 安装包（.deb）。
+在 **[nearwork.regaing.com](https://nearwork.regaing.com)** 下载，或从 **[Releases](https://github.com/regaing/nearwork/releases)** 直接取安装包——Windows 安装程序、macOS 版（Apple Silicon，.dmg / .zip）、以及 Linux 安装包（.deb）。
 
 **命令行**
 
@@ -52,6 +52,7 @@ lingxi
 | 资源 | 链接 |
 |---|---|
 | 官网与下载 | [nearwork.regaing.com](https://nearwork.regaing.com) |
+| 安装包 | [GitHub Releases](https://github.com/regaing/nearwork/releases) |
 | 更新日志 | [CHANGELOG.md](./CHANGELOG.md) |
 | 问题反馈与功能建议 | [Issues](https://github.com/regaing/nearwork/issues) |
 | 安全策略 | [SECURITY.md](./SECURITY.md) |

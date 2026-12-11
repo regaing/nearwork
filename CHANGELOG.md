@@ -7,6 +7,12 @@ and the app always tell the same story. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Installers are attached to [Releases](https://github.com/regaing/nearwork/releases).
+The app's built-in updater does **not** use this repository — it polls
+`nearwork.regaing.com` — so a new version must be published to both places.
+A release tag only covers the platforms whose installers are attached to it —
+each entry below names them explicitly.
+
 ## [Unreleased]
 
 ## [1.4.102] - 2026-12-11
