@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://nearwork.regaing.com"><img alt="Download" src="https://img.shields.io/badge/download-Windows%20%7C%20macOS%20%7C%20Linux-5A1EF0?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.102-06B6D4?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.201-06B6D4?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-proprietary-9B98A8?style=flat-square">
 </p>
 

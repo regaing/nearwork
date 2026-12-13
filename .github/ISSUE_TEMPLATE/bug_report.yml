@@ -76,7 +76,7 @@ body:
     attributes:
       label: NearWork version
       description: Shown in the app's About dialog
-      placeholder: "e.g. 1.4.102"
+      placeholder: "e.g. 1.4.201"
     validations:
       required: true
 
