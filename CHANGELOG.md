@@ -15,6 +15,20 @@ each entry below names them explicitly.
 
 ## [Unreleased]
 
+## [1.4.202] - 2026-12-14
+
+Windows, macOS and Linux builds.
+
+### Added
+
+- Citation numbers are now unique for the whole conversation: `[K1]`, `[M1]` and `[W1]` from an earlier turn still open the right source, and numbering continues after a restart instead of starting over.
+
+### Fixed
+
+- Memory search and web page results now carry a source line, so their `[M1]` / `[W1]` chips open the original entry or page.
+- Official providers now actually save the rerank model, so reranking runs instead of being silently skipped.
+- Reranking is no longer cut off after 1.5 seconds; the wait limit is 60 seconds, and genuine failures are reported in the memory overview.
+
 ## [1.4.201] - 2026-12-13
 
 Windows, macOS and Linux builds.
