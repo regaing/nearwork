@@ -15,6 +15,49 @@ each entry below names them explicitly.
 
 ## [Unreleased]
 
+## [1.4.203] - 2026-12-19
+
+Windows, macOS and Linux builds.
+
+### Added
+
+- **Enterprise shared quota in the desktop app**: once you are added to an organization, Settings → Model Providers shows an entry named after it, tagged with an Organization badge. Its model list comes from the chat models the admin authorised for members (fast / thinking / vision / image slots and the Automatic token are filled in for you), so you spend the shared quota right away. Only chat is covered for now — speech, embeddings and rerank say so explicitly instead of quietly falling back to your personal quota.
+- **Several model setups per organization**: add as many separately named provider entries for the same organization as you like (e.g. a cheap one for daily use and a reasoning one for planning); each keeps its own slot models and all draw on the shared quota. Personal subscription entries can also be created from the same place.
+- **Turn off model thinking right in the chat input**: for OpenAI-compatible models that are not known to always / never think, a "Off" checkbox appears next to the reasoning depth slider. The choice is remembered per session and saved before sending; switching providers or models temporarily disables it and rolls back with a hint if syncing fails.
+- **Sub-tasks can resume and summarise partial results**: when a sub-task runs out of turns or nears its deadline, it gets a limited continuation within budget, and the summary keeps whatever was already produced (discarding invalid results such as non-zero exits and dry runs) instead of losing the whole result.
+- **New model presets for several providers**: deepseek-v4.1-flash-1214 (relay only), gpt-6-cyber, qwen4-35b-a3b, glm-5.3-flashx-legal, doubao-seed-2-2-turbo and more.
+
+### Fixed
+
+- Notifications from the previous account no longer pop back into the UI after signing in again or switching accounts.
+- Models such as MiniMax-M4 now match their preset context and thinking rules regardless of letter case.
+- Official model requests always go to the matching personal or organization endpoint; a custom base URL or redirect can no longer change where official credentials are sent.
+- A reply interrupted mid-stream (e.g. a gateway `stream_read_error`) is retried automatically, and the retried text is no longer duplicated.
+- Organization entries you can no longer use (removed from the organization, or signed in as someone else) stay in the list marked as unavailable instead of being deleted, and are restored automatically when access comes back.
+- Organization model authorisation is tracked per provider, so identically named models on two upstreams are no longer mixed up.
+- A digest context note that exceeds the limit is rejected as a whole instead of being silently truncated — the note and `covers` stay untouched.
+- A message you wrote that starts with "[Context Note]" is no longer swallowed as an internal note.
+- Leaving digest mode restores placeholder tool results from the history and carries the note over as a handover summary, from the mode switcher, slash command or the model itself alike.
+- Old sessions are no longer restored or sent under a different account or organization: each session pins its account and scope, and sessions from another account are hidden and isolated on disk.
+- Signing in as another account while the app is running clears the previous account's sessions from the window and reloads the new account's sessions from disk.
+- Requests and background updates started under a previous sign-in (history restore, transcription, team runs, queue continuation) are dropped when the account generation has changed.
+- If writing the final message fails, the streamed draft is kept instead of being cleared.
+- Sending is blocked the instant an account switch begins, and in-flight requests are settled before old tasks are cancelled.
+- Queued messages no longer continue into a new account after a switch.
+- Sessions created before this upgrade are claimed once for the current account on startup, so their history is visible again.
+- A brand-new empty session survives an immediate restart, and IM channel sessions can be continued normally.
+- Sub-tasks with a soft turn target no longer waste the last turn on the summary step.
+- Explicitly turning thinking off no longer silently reverts to the default when the server's candidate pool changes.
+- Rapidly switching models in the input box is now serialised, and a failed provider config save is reported instead of treated as success.
+
+### Changed
+
+- **Drag files straight into the attachment bar and send files-only**: dropping files on the chat area attaches them right away and focuses the input, with no popup interrupting you; messages can also be sent with attachments and no text.
+- **Digest mode is cheaper**: `context_note` now submits only new facts since the last note and the engine appends them, instead of resending the whole note every time.
+- Digest mode no longer trims what was written earlier in the same turn, and notes are no longer counted twice during compression.
+- The Invite Friends button was removed from the title bar; it stays available in the user menu at the bottom left.
+- The left sidebar's top search bar now lines up with the toolbar and right panel headers.
+
 ## [1.4.202] - 2026-12-14
 
 Windows, macOS and Linux builds.
