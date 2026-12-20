@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://nearwork.regaing.com"><img alt="下载" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows%20%7C%20macOS%20%7C%20Linux-5A1EF0?style=flat-square"></a>
-  <img alt="版本" src="https://img.shields.io/badge/version-1.4.203-06B6D4?style=flat-square">
+  <img alt="版本" src="https://img.shields.io/badge/version-1.4.301-06B6D4?style=flat-square">
   <img alt="许可" src="https://img.shields.io/badge/license-proprietary-9B98A8?style=flat-square">
 </p>
 

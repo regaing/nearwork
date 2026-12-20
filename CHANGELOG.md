@@ -14,6 +14,20 @@ A release tag only covers the platforms whose installers are attached to it —
 each entry below names them explicitly.
 
 ## [Unreleased]
+## [1.4.301] - 2026-12-21
+
+Windows, macOS and Linux builds.
+
+### Added
+
+- **Enterprise shared quota now covers more capabilities**: enterprise sessions can now use speech synthesis, speech recognition, embeddings, rerank, image generation / editing, web search, web fetching and OCR (video excluded), routed to the matching personal or enterprise endpoint for the session's account. Enterprise model lists also offer the Automatic token for each slot (fast / thinking / vision / image edit / TTS / ASR).
+- **Memory and knowledge base in enterprise sessions**: enterprise sessions are no longer blocked from memory / knowledge base and embedding models; the embedding dropdown in Memory → Settings marks enterprise entries and uses the chosen organization's embedding model directly.
+
+### Fixed
+
+- The transfer progress bar no longer flickers when several remote files are transferred in parallel.
+- An empty session can now switch between personal and enterprise model groups in place.
+- Desktop links to the web personal center now land on the right page for boost packs and plan upgrades.
 
 ## [1.4.203] - 2026-12-19
 
