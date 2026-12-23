@@ -14,6 +14,28 @@ A release tag only covers the platforms whose installers are attached to it —
 each entry below names them explicitly.
 
 ## [Unreleased]
+## [1.4.302] - 2026-12-24
+
+Windows, macOS and Linux builds.
+
+### Added
+
+- **New NW-Flash model from NearWork**: 0.5M context window, aimed at everyday conversations and document summaries — a shorter context per turn means fewer credits for the same task, and lighter on quota than DeepSeek Flash. Longer documents can still use the other 1M models.
+- **New model presets from several providers**: `claude-opus-5-6` and `claude-sonnet-5-6` (Anthropic, 1M / 128K), `kimi-k3.2-flash` (Moonshot, 1M), `gpt-6.2-cyber` (OpenAI, 1.05M / 128K) and `qwen3.7-text-embedding` (Alibaba Cloud Model Studio embeddings).
+
+### Fixed
+
+- Enterprise sessions that pick the Automatic (Recommended) model are no longer wrongly told that their plan quota has run out. Long-context sessions request a large output limit, and the server used to reserve quota based on that limit — whenever the estimate exceeded the enterprise balance the request was rejected with "plan quota used up, top up or renew in the provider console". The server now reserves against a capped value without changing the actual output length, and when the enterprise balance is short the desktop app says "Your enterprise balance is insufficient, please ask your enterprise admin to top up" instead of pointing you to the personal console for boost packs.
+- Digest mode now hands the warning together with the full tool result to the AI when it detects repeated re-reads, and only stops the turn if the AI keeps re-reading without progress after receiving that warning. Reviewed pages, normal re-checks after edits and new user instructions are no longer cut short by an old warning.
+- Fixed digest mode sometimes dropping tool results of the same turn when leaving the mode; when context space runs short only the tool result sent to the model is shortened, while the on-screen history and the original text used for re-reading stay intact.
+
+### Changed
+
+- Digest mode is now action-first: once the information is enough it finishes the next step you already authorised (or reports back when you only asked for research or a plan), and tidying notes is no longer treated as a prerequisite. The tidy-up reminder appears at most 3 times for the same checklist, and a note rejected for being over capacity is not pushed again in the same turn.
+- Digest mode's note capacity and tidy-up reminder threshold are now derived from the context window and the output reservation (bigger windows keep more key facts, smaller ones scale down), with a token-level guard so notes never crowd out the input. Copies produced by re-reading tool results can now also be omitted when needed, without touching the original tool results, the on-screen history or re-reading the original text.
+- Digest mode compaction keeps more recent verbatim text, and widens the kept space further when the note is empty or near capacity; when an output-truncation retry happens, compaction accounts for the new output reservation and no longer trims saved notes to make room.
+- **Plain-language tool confirmation dialogs**: the window now opens with a one-line "What the AI wants to do" (taken from the purpose the AI filled in for the action, otherwise the last paragraph of the turn's reply), followed by the raw command and the expandable full arguments. Risk hints are no longer all red but graded by what the operation does — hard-to-undo operations such as deletes and forced overwrites are marked High risk with the concrete consequence, file rewrites and program runs are marked Medium risk with a reminder to check the content, and purely read-only commands such as `ls`, `git status` and `cat` now run without a dialog under the Normal (ask) mode; commands with pipes, chaining or redirection still ask.
+
 ## [1.4.301] - 2026-12-21
 
 Windows, macOS and Linux builds.
